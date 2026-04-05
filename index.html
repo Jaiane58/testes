@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>PlanejaFlow</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<header class="topbar">
+  <h1>PlanejaFlow</h1>
+  <button onclick="login()">Entrar</button>
+</header>
+
+<section class="saldo-box">
+  <p>Saldo disponível</p>
+  <h2 id="saldo">R$ 0</h2>
+</section>
+
+<section class="cards">
+  <div class="card receita">
+    <p>Entradas</p>
+    <h3 id="receita">0</h3>
+  </div>
+
+  <div class="card despesa">
+    <p>Saídas</p>
+    <h3 id="despesa">0</h3>
+  </div>
+</section>
+
+<div class="cartao">
+  <p>Fatura atual</p>
+  <h2 id="fatura">R$ 0</h2>
+</div>
+
+<div class="meta-box">
+  <p>Meta de gastos: R$ 500</p>
+</div>
+
+<canvas id="grafico"></canvas>
+
+<section class="acoes">
+  <button onclick="abrirImport()">Importar</button>
+</section>
+
+<section>
+  <h2>Movimentações</h2>
+  <div id="lista"></div>
+</section>
+
+<div id="modal" class="modal">
+  <div class="modal-content">
+
+    <h3>Importar</h3>
+
+    <input type="file" id="fileCartao">
+    <button onclick="importar('cartao')">Cartão</button>
+
+    <input type="file" id="fileConta">
+    <button onclick="importar('conta')">Conta</button>
+
+    <button onclick="fecharImport()">Fechar</button>
+
+  </div>
+</div>
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
